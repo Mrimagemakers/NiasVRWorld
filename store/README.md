@@ -37,7 +37,7 @@ Step into Nia's Magic Number Garden and play your way through math!
 > • Tap the map to travel anywhere instantly, or visit the Story Library & Bookshop.
 > • Play in a window, or press Enter VR to stand inside the garden. Walk with the thumbstick or point and teleport; snap turning keeps it comfortable.
 >
-> Made for young learners (about ages 4–9) and their grown-ups. No ads, no in-app purchases, no accounts — progress is saved on your headset.
+> Designed around early math concepts for young learners on the web, and for eligible Quest users and families on headset. No ads, no in-app purchases, no accounts — progress is saved on your headset.
 >
 > From PenGame Publishing's Bright Minds Explorers series.
 
@@ -45,12 +45,12 @@ Step into Nia's Magic Number Garden and play your way through math!
 **SideQuest tags:** education, kids, family, math, exploration, casual
 **Developer / publisher:** PenGame Publishing, LLC
 **Website:** https://pengamepublishing.com
-**Support contact:** *(add a support email address before submitting — both stores require one)*
+**Support contact:** info@pengamepublishing.com
 
 **Comfort:** Moderate — players can walk smoothly with the left thumbstick or teleport by pointing; turning is in snap steps, never smooth spinning.
 **Play modes:** Sitting, Standing
 **Input:** Touch controllers
-**Devices:** Meta Quest 2, Quest 3, Quest 3S, Quest Pro
+**Devices:** Meta Quest 2, Quest 3, Quest 3S (subject to device testing and Meta age eligibility)
 **Price:** Free
 **Data collection (store privacy questions):** None. Progress is stored on the device only; no accounts, ads, analytics or tracking. The camera/passthrough is used live for the AR game only and is never recorded or sent.
 
@@ -96,9 +96,12 @@ Screenshots in `store/screenshots/` are real 2560×1440 captures from the game i
 
 ### Before you submit — checklist
 
-- [ ] **Remove the browser bar (recommended).** Quest checks that the app and site belong together through a small file at `https://mrimagemakers.github.io/.well-known/assetlinks.json`. That address is the root of your GitHub Pages account, so it lives in a separate repository named **`Mrimagemakers.github.io`**. Create that public repo, add [`quest/assetlinks.json`](../quest/assetlinks.json) at `.well-known/assetlinks.json` plus an empty `.nojekyll` file, and turn on Pages. Until then the app still works, with a thin address bar at the top of its window. (If you later move the game to its own domain, this repo's `.well-known/assetlinks.json` already has the file.)
+- [ ] **Remove the browser bar (recommended).** Quest checks that the app and site belong together through a small file at `https://mrimagemakers.github.io/.well-known/assetlinks.json`. That address is the root of your GitHub Pages account, so it lives in a separate repository named **`Mrimagemakers.github.io`**. The existing root repository now includes Nia's certificate alongside the other PenGame apps. Verify the deployed root URL and headset behavior. Until then the app still works, with a thin address bar at the top of its window. (If you later move the game to its own domain, this repo's `.well-known/assetlinks.json` already has the file.)
 - [ ] Keep the PenGame sign-in gate switched **off** for this game while it is in review, or describe the sign-in in the listing and privacy policy.
-- [ ] Add a support email to the listing.
+- [x] Add support email to the listing copy.
+- [ ] Confirm the child's intended Quest audience with the publisher and complete Meta's age-group self-certification accurately. Quest's supported child age group is 10–12; do not market the headset version to children below the supported age.
+- [ ] Build and verify a newly signed APK from the backup-disabled manifest with the original signing key. The committed 1.0.0 APK predates this source fix; do not treat it as remediated.
+- [ ] Confirm third-party requests and any account/social/commerce functionality in the actual live Quest build before completing privacy and rating questions.
 - [ ] Inside the Quest app, buttons that mention other companies' controllers, glasses or headsets are hidden automatically (Meta's rules forbid showing them). Keep it that way in future changes.
 
 ---
