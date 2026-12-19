@@ -510,6 +510,38 @@ body.ar-on #worldmap { display:none !important; }
 .title-actions button { background: linear-gradient(135deg, #7B2CBF, #5A189A); color: #FFF3C4; border: 2px solid #fff; box-shadow: 0 4px 14px rgba(60,10,110,0.35); }
 .tip { color: #3D1466; background: rgba(255,250,235,0.8); padding: 0.25rem 0.9rem; border-radius: 999px; font-weight: 700; }
 .publisher-bar { color: #fff !important; opacity: 1 !important; font-weight: 800; letter-spacing: 1px; text-shadow: 0 1px 3px rgba(40,10,70,0.9), 0 0 10px rgba(40,10,70,0.6); white-space: normal; padding: 0 1rem; }
+
+/* ── Game controllers & smart glasses ── */
+.pad-focus { outline: 4px solid #FFD700 !important; outline-offset: 3px; box-shadow: 0 0 0 7px rgba(255,215,0,0.35), 0 0 22px rgba(255,215,0,0.6) !important; }
+#glasses-xr-btn { position: fixed; bottom: 1.4rem; left: 50%; transform: translateX(-50%); z-index: 30; background: linear-gradient(135deg,#7B2CBF,#3C096C); color: #FFF3C4; border: 2px solid #FFD700; border-radius: 999px; padding: 0.7rem 1.4rem; font: 900 1rem 'Nunito', sans-serif; cursor: pointer; }
+#glasses-hud.on { background: linear-gradient(135deg,#FFD700,#FFB300); color: #3C096C; }
+#glasses-dlg { max-width: min(560px, 92vw); border: 3px solid #FFD700; border-radius: 22px; padding: 1.2rem 1.4rem; background: linear-gradient(160deg,#2a0c4e,#14062a); color: #FFF3C4; font-family: 'Nunito', sans-serif; }
+#glasses-dlg::backdrop { background: rgba(10,0,25,0.6); }
+#glasses-dlg h2 { margin: 0 0 0.6rem; color: #FFD700; font-size: 1.35rem; }
+#glasses-dlg h3 { margin: 1rem 0 0.35rem; font-size: 1rem; color: #FFE27A; }
+#glasses-dlg p, #glasses-dlg label { font-size: 0.92rem; line-height: 1.4; }
+#glasses-dlg label { display: flex; gap: 0.55rem; align-items: flex-start; margin: 0.35rem 0; cursor: pointer; }
+#glasses-dlg input[type=checkbox] { width: 1.2rem; height: 1.2rem; accent-color: #FFD700; flex: none; margin-top: 0.1rem; }
+#glasses-dlg .gl-grid { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 0.8rem; font-size: 0.85rem; margin-top: 0.4rem; }
+#glasses-dlg .gl-grid b { color: #FFD700; }
+#glasses-dlg button { background: linear-gradient(135deg,#7B2CBF,#5A189A); color: #FFF3C4; border: 2px solid #FFD700; border-radius: 999px; padding: 0.5rem 1.1rem; font: 800 0.92rem 'Nunito', sans-serif; cursor: pointer; margin-top: 0.4rem; }
+#glasses-dlg .gl-done { display: block; margin: 1rem auto 0; }
+body.pad-on #joystick, body.pad-on #touch-look, body.pad-on #act-btn { display: none !important; }
+/* display glasses: keep everything in the sharp middle of the view, a bit larger */
+body.glasses { --gx: 7vw; --gy: 7vh; }
+body.glasses #hud { top: var(--gy) !important; }
+body.glasses #book-link { top: var(--gy) !important; left: var(--gx) !important; }
+body.glasses #hud-bar { top: calc(var(--gy) + 3.4rem) !important; left: var(--gx) !important; }
+body.glasses #minimap { top: var(--gy) !important; right: var(--gx) !important; }
+body.glasses #controls-hint { bottom: var(--gy) !important; }
+body.glasses #emotes { bottom: calc(var(--gy) + 3.2rem) !important; right: var(--gx) !important; }
+body.glasses #chat { bottom: calc(var(--gy) + 3rem) !important; left: var(--gx) !important; }
+body.glasses #xr-btn, body.glasses #VRButton { bottom: var(--gy) !important; right: var(--gx) !important; }
+body.glasses #glasses-xr-btn { bottom: calc(var(--gy) + 3rem) !important; }
+body.glasses #near-hint { bottom: calc(var(--gy) + 5rem) !important; }
+body.glasses #act-btn { bottom: calc(var(--gy) + 8rem) !important; }
+body.glasses #toast { top: calc(var(--gy) + 6rem) !important; }
+body.glasses .hb, body.glasses .panel, body.glasses #dialog-box { font-size: 1.08em; }
 </style>
 </head>
 <body>
@@ -586,7 +618,7 @@ body.ar-on #worldmap { display:none !important; }
       <div class="char-badge">🐦 Pip</div>
       <div class="char-badge">🦌 Daisy</div>
     </div>
-    <div class="title-actions"><button onclick="window.__afterStart='ar';startGame()">🦋 AR: Catch the Number Butterflies</button><button onclick="window.__afterStart='events';startGame()">📅 Story Library Events</button></div>
+    <div class="title-actions"><button onclick="window.__afterStart='ar';startGame()">🦋 AR: Catch the Number Butterflies</button><button onclick="window.__afterStart='events';startGame()">📅 Story Library Events</button><button onclick="openGlasses()">👓 Smart glasses &amp; 🎮 controllers</button></div>
     <p class="tip">🖥️ WASD / Mouse &nbsp;·&nbsp; 📱 Touch joystick &nbsp;·&nbsp; 🥽 VR headset ready</p>
   </div>
 
@@ -599,6 +631,7 @@ body.ar-on #worldmap { display:none !important; }
 <div id="controls-hint"><div id="controls-text">🖱️ Drag to look &nbsp;·&nbsp; WASD to walk &nbsp;·&nbsp; Shift to run &nbsp;·&nbsp; E or click to talk</div></div>
 <div id="book-link"><a href="https://www.amazon.com/Number-Garden-Bright-Minds-Explorers/dp/B0GDCNBFYL/" target="_blank" rel="noopener">📚 Get the Book!</a></div>
 <button id="xr-btn" onclick="enterXR()" style="display:none;">🥽 Enter VR</button>
+<button id="glasses-xr-btn" onclick="enterGlassesXR()" style="display:none;">👓 Enter with glasses</button>
 
 <!-- Touch joystick (mobile) -->
 <div id="touch-controls">
@@ -621,12 +654,37 @@ body.ar-on #worldmap { display:none !important; }
 </div>
 
 
+
+<dialog id="glasses-dlg" aria-label="Smart glasses and game controllers">
+  <h2>👓 Smart glasses &amp; 🎮 controllers</h2>
+  <h3>Display glasses (XREAL, VITURE, Rokid, RayNeo…)</h3>
+  <p>Plug your glasses into a phone, tablet, laptop or game handheld, open this page, and turn these on:</p>
+  <label><input type="checkbox" id="gl-mode" onchange="setGlasses(this.checked)"> <span><b>Glasses mode</b> — keeps buttons and words in the sharp middle of your view, a little bigger.</span></label>
+  <label><input type="checkbox" id="gl-clear" onchange="setGlasses(undefined, this.checked)"> <span><b>See-through sky</b> — the sky turns black, which your glasses show as clear, so the garden floats in your room.</span></label>
+  <h3>Glasses and headsets with their own browser</h3>
+  <p id="gl-xr-note"></p>
+  <button id="gl-xr" onclick="enterGlassesXR()" style="display:none">👓 Step into the garden</button>
+  <h3>Game controllers</h3>
+  <p id="gl-pad"></p>
+  <div class="gl-grid">
+    <b>Left stick / D-pad</b><span>walk (push all the way to run)</span>
+    <b>Right stick</b><span>look around</span>
+    <b>A · ✕</b><span>talk, play, press</span>
+    <b>B · ○</b><span>back / close</span>
+    <b>X · □</b><span>world map</span>
+    <b>Y · △</b><span>journal</span>
+    <b>LT / RT</b><span>zoom out / in</span>
+    <b>Menu · Options</b><span>pick a button at the side of the screen</span>
+  </div>
+  <button class="gl-done" onclick="closeGlasses()">Done</button>
+</dialog>
 <div id="hud-bar">
   <button class="hb hb-map" onclick="openWorldMap()">🗺️ Map · Travel</button>
   <button class="hb" onclick="openJournal()">📖 Journal</button>
   <button class="hb" onclick="openEvents()">📅 Events</button>
   <button class="hb" onclick="openAR()">🦋 AR Game</button>
   <button class="hb" onclick="goToLibrary()">📚 Library</button>
+  <button class="hb" id="glasses-hud" onclick="openGlasses()">👓 Glasses</button>
   <span class="hb stat" id="hud-stars">⭐ 0</span>
   <span class="hb stat" id="hud-eights" title="Golden 8s found">8️⃣ 0/24</span>
   <span class="hb stat" id="hud-people">👥 1</span>
@@ -4299,10 +4357,16 @@ let xrControllers = [];
 async function initXR() {
   if (!navigator.xr) return;
   const ok = await navigator.xr.isSessionSupported('immersive-vr').catch(() => false);
-  if (!ok) { document.getElementById('xr-btn').style.display = 'block'; return; }
-  const { VRButton } = await import('three/addons/webxr/VRButton.js');
-  const btn = VRButton.createButton(renderer); btn.id = 'VRButton'; document.body.appendChild(btn);
-  document.getElementById('xr-btn').style.display = 'none';
+  const okAR = await navigator.xr.isSessionSupported('immersive-ar').catch(() => false);
+  if (!ok && !okAR) { document.getElementById('xr-btn').style.display = 'block'; return; }
+  if (ok) {
+    const { VRButton } = await import('three/addons/webxr/VRButton.js');
+    const btn = VRButton.createButton(renderer); btn.id = 'VRButton'; document.body.appendChild(btn);
+    document.getElementById('xr-btn').style.display = 'none';
+  } else if (!isMobile || /Spectacles|Magic ?Leap|Android XR|XR ?Glass|Glasses|Lynx|Vision/i.test(navigator.userAgent)) {
+    // see-through smart glasses that only offer "immersive-ar": step into the garden with no sky
+    document.getElementById('glasses-xr-btn').style.display = 'block'; document.getElementById('xr-btn').style.display = 'none';
+  } else { document.getElementById('xr-btn').style.display = 'block'; }
   for (let i = 0; i < 2; i++) {
     const c = renderer.xr.getController(i); dolly.add(c); xrControllers.push(c);
     c.addEventListener('connected', (e) => { c.userData.hand = e.data && e.data.handedness; });
@@ -4328,7 +4392,7 @@ async function initXR() {
     if (AR.xr) return;
     ['game-panel', 'journal', 'events-panel', 'dialog-box'].forEach(id => { const e = document.getElementById(id); if (e) e.style.display = 'none'; });
     if (GAME.open) VRPANEL.show();
-    dolly.position.set(controls.target.x, groundAt(controls.target.x, controls.target.z), controls.target.z);
+    dolly.position.set(controls.target.x, groundAt(controls.target.x, controls.target.z) + glassesFloorOffset(), controls.target.z);
     camera.getWorldDirection(_f); dolly.rotation.set(0, Math.atan2(-_f.x, -_f.z), 0);   // keep facing the way you were looking
     dolly.add(camera); camera.position.set(0, 0, 0); camera.quaternion.identity(); snapReady = true;
   });
@@ -4392,7 +4456,7 @@ function handleXR(dt) {
       } else if (Math.abs(ax) < 0.3) snapReady = true;
     }
   }
-  if (LIFTS.t < 0) dolly.position.y += (groundAt(dolly.position.x, dolly.position.z) - dolly.position.y) * 0.3;
+  if (LIFTS.t < 0) dolly.position.y += (groundAt(dolly.position.x, dolly.position.z) + glassesFloorOffset() - dolly.position.y) * 0.3;
   updateTeleportMarker(); updateXRUI(s);
 }
 
@@ -4453,7 +4517,8 @@ renderer.setAnimationLoop((time, frame) => {
   const dt = Math.min(clock.getDelta(), 0.05), t = (clockT = clock.elapsedTime);
   WIND.value = t; skyMat.uniforms.time.value = t; waterNormal.offset.set(t * 0.015, t * 0.03);
   const xr = renderer.xr.isPresenting && !AR.xr;
-  if (started && !xr && !AR.active) { const mv = handleKeys(dt) | handleTouch(dt); controls.update(); if (!window.__noClamp && LIFTS.t < 0) clampFocus(); if (mv) detectLoc(); }
+  padPoll(dt);
+  if (started && !xr && !AR.active) { const mv = handleKeys(dt) | handleTouch(dt) | handlePad(dt); controls.update(); if (!window.__noClamp && LIFTS.t < 0) clampFocus(); if (mv) detectLoc(); }
   if (xr) handleXR(dt);
   updateLift(dt, xr); updateBursts(dt); VRPANEL.draw();
   if (HEART.boost > 0) { HEART.boost -= dt; HEART.mesh.scale.setScalar(1 + Math.sin(t * 8) * 0.12 + Math.min(1, HEART.boost) * 0.35); } else if (HEART.mesh) HEART.mesh.scale.setScalar(1);
@@ -4689,6 +4754,270 @@ window.toggleWorldMap = () => (WMAP.open ? closeWorldMap() : openWorldMap());
 document.getElementById('minimap').addEventListener('click', () => openWorldMap());
 // keep friends & "you" fresh while the map is open
 setInterval(() => { if (WMAP.open) drawWorldMap(); }, 500);
+
+// ═════════════════════════════════════════════════════════════════════════════
+//  GAME CONTROLLERS — Xbox, PlayStation, Switch Pro and other Bluetooth/USB pads
+//  (browser Gamepad API, "standard" button layout). Works on computers, phones,
+//  tablets, TVs and with display glasses (XREAL, VITURE, Rokid, RayNeo…).
+//
+//  In the garden:  left stick walk (push all the way to run) · right stick look
+//                  A/✕ talk, play, use · X/□ world map · Y/△ journal
+//                  LT/RT zoom out/in · D-pad walk · Start/Options: buttons menu
+//  In menus:       D-pad or left stick moves the gold highlight · A/✕ presses
+//                  B/○ goes back / closes
+// ═════════════════════════════════════════════════════════════════════════════
+const PAD = { idx: -1, kind: 'generic', prev: [], navAt: 0, menuMode: false, focus: null, seen: false, run: false, lastDir: null };
+const PAD_LABELS = {
+  xbox:    { a: 'A', b: 'B', x: 'X', y: 'Y', start: 'Menu ☰', lt: 'LT', rt: 'RT' },
+  ps:      { a: '✕', b: '○', x: '□', y: '△', start: 'Options', lt: 'L2', rt: 'R2' },
+  switch:  { a: 'B', b: 'A', x: 'Y', y: 'X', start: '+', lt: 'ZL', rt: 'ZR' },
+  generic: { a: 'A', b: 'B', x: 'X', y: 'Y', start: 'Start', lt: 'LT', rt: 'RT' },
+};
+function padKind(id) {
+  id = (id || '').toLowerCase();
+  if (/045e|xbox|xinput|microsoft/.test(id)) return 'xbox';
+  if (/054c|dualsense|dualshock|playstation|wireless controller/.test(id)) return 'ps';
+  if (/057e|nintendo|pro controller|joy-con/.test(id)) return 'switch';
+  return 'generic';
+}
+const padL = () => PAD_LABELS[PAD.kind] || PAD_LABELS.generic;
+function padHelp() {
+  const L = padL();
+  return `🎮 Controller ready! Left stick: walk · Right stick: look · ${L.a}: talk & play · ${L.x}: map · ${L.y}: journal · ${L.b}: back · ${L.start}: menu buttons`;
+}
+addEventListener('gamepadconnected', (e) => {
+  PAD.idx = e.gamepad.index; PAD.kind = padKind(e.gamepad.id); PAD.prev = [];
+  document.body.classList.add('pad-on');
+  try { showToast(padHelp()); } catch (err) {}
+  if (!started) padFocus(padFirst(padScope()));
+});
+addEventListener('gamepaddisconnected', (e) => {
+  if (e.gamepad.index !== PAD.idx) return; PAD.idx = -1; document.body.classList.remove('pad-on'); padFocus(null); PAD.menuMode = false;
+  try { showToast('🎮 Controller disconnected.'); } catch (err) {}
+});
+function padGet() {
+  let list = []; try { list = navigator.getGamepads ? [...navigator.getGamepads()] : []; } catch (e) { return null; }
+  if (PAD.idx >= 0 && list[PAD.idx] && list[PAD.idx].connected) return list[PAD.idx];
+  const g = list.find(p => p && p.connected && p.buttons.length >= 4);
+  if (g) { PAD.idx = g.index; PAD.kind = padKind(g.id); document.body.classList.add('pad-on'); }
+  return g || null;
+}
+// a little buzz on right / wrong answers (Xbox, DualSense and most Chrome/Edge pads)
+function padRumble(strong = 0.5, weak = 0.3, ms = 120) {
+  const g = padGet(); const a = g && g.vibrationActuator; if (!a || !a.playEffect) return;
+  try { a.playEffect(a.type || 'dual-rumble', { duration: ms, strongMagnitude: strong, weakMagnitude: weak }); } catch (e) {}
+}
+{ const r0 = SFX.right, w0 = SFX.wrong, v0 = SFX.win;
+  SFX.right = () => { r0(); padRumble(0.15, 0.6, 140); };
+  SFX.wrong = () => { w0(); padRumble(0.7, 0.2, 220); };
+  SFX.win = () => { v0(); padRumble(0.5, 0.8, 450); }; }
+
+// ─── Menus: which window is on top, and moving the highlight around it ───────
+const PAD_SEL = 'button, a[href], [role="button"], input:not([type=hidden]), select, textarea, .wm-item, [tabindex]:not([tabindex="-1"])';
+const shownEl = (el) => { if (!el) return false; const cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0) return false; const r = el.getBoundingClientRect(); return r.width > 2 && r.height > 2; };
+function padScope() {
+  const dlg = [...document.querySelectorAll('dialog[open]')].pop(); if (dlg) return dlg;
+  for (const id of ['worldmap', 'game-panel', 'journal', 'events-panel']) { const el = document.getElementById(id); if (el && shownEl(el)) return el; }
+  if (AR.active) { const h = document.getElementById('ar-hud'); if (h && shownEl(h)) return h; }
+  const ts = document.getElementById('title-screen'); if (ts && shownEl(ts)) return ts;
+  if (PAD.menuMode) return document.getElementById('hud-bar');
+  return null;
+}
+const padItems = (sc) => sc ? [...sc.querySelectorAll(PAD_SEL)].filter(e => !e.disabled && e.tagName !== 'CANVAS' && shownEl(e) && e.closest('[aria-hidden="true"]') == null) : [];
+function padFirst(sc) {
+  const it = padItems(sc); if (!it.length) return null;
+  return it.find(e => e.id === 'start-btn') || it.find(e => /primary|gold|g-opt|answer/.test(e.className)) || it.find(e => !/close|✕|^x$/i.test((e.className + ' ' + e.textContent).trim())) || it[0];
+}
+function padFocus(el) {
+  if (PAD.focus) PAD.focus.classList.remove('pad-focus');
+  PAD.focus = el || null; if (!el) return;
+  el.classList.add('pad-focus'); try { el.focus({ preventScroll: true }); } catch (e) {}
+  try { el.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {}
+}
+function padMove(dir) {           // spatial navigation: nearest item in that direction
+  const sc = padScope(); const items = padItems(sc); if (!items.length) return;
+  const cur = PAD.focus && items.includes(PAD.focus) ? PAD.focus : null;
+  if (!cur) { padFocus(padFirst(sc)); return; }
+  const a = cur.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2;
+  let best = null, bs = Infinity;
+  for (const e of items) {
+    if (e === cur) continue; const b = e.getBoundingClientRect(), bx = b.left + b.width / 2, by = b.top + b.height / 2, dx = bx - ax, dy = by - ay;
+    const along = dir === 'left' ? -dx : dir === 'right' ? dx : dir === 'up' ? -dy : dy, across = dir === 'left' || dir === 'right' ? Math.abs(dy) : Math.abs(dx);
+    if (along <= 4) continue; const s = along + across * 2.2; if (s < bs) { bs = s; best = e; }
+  }
+  if (best) { padFocus(best); SFX.tap(); }
+}
+function padPress() {
+  const sc = padScope(); if (!sc) return false;
+  const el = PAD.focus && sc.contains(PAD.focus) && shownEl(PAD.focus) ? PAD.focus : null;
+  if (!el) { padFocus(padFirst(sc)); return true; }
+  if (/INPUT|TEXTAREA|SELECT/.test(el.tagName) && !/button|checkbox|radio|submit/.test(el.type || '')) { el.focus(); return true; }
+  el.click(); SFX.unlock();
+  setTimeout(() => { const s2 = padScope(); if (s2 && (!PAD.focus || !s2.contains(PAD.focus) || !shownEl(PAD.focus))) padFocus(padFirst(s2)); else if (!s2) padFocus(null); }, 120);
+  return true;
+}
+function padBack() {
+  const dlg = [...document.querySelectorAll('dialog[open]')].pop(); if (dlg) { dlg.close(); return; }
+  if (WMAP.open) return closeWorldMap();
+  if (GAME.open) return closeGame();
+  for (const id of ['journal', 'events-panel']) {
+    const p = document.getElementById(id); if (p && shownEl(p)) { const x = p.querySelector('.close, .x, [onclick*="close"]'); if (x) x.click(); else p.style.display = 'none'; return; }
+  }
+  if (AR.active) return closeAR();
+  if (PAD.menuMode) { PAD.menuMode = false; padFocus(null); }
+}
+
+// ─── Per-frame: read the pad ─────────────────────────────────────────────────
+const PAD_DZ = 0.2, padDz = (v) => Math.abs(v) < PAD_DZ ? 0 : (v - Math.sign(v) * PAD_DZ) / (1 - PAD_DZ);
+PAD.move = { x: 0, y: 0 };
+function padPoll(dt) {
+  if (renderer.xr.isPresenting) return;               // headsets use their own controllers
+  const g = padGet(); if (!g) return;
+  const B = (i) => !!(g.buttons[i] && (g.buttons[i].pressed || g.buttons[i].value > 0.5)), val = (i) => (g.buttons[i] ? g.buttons[i].value : 0);
+  const now = performance.now(), pressed = (i) => B(i) && !PAD.prev[i];
+  const lx = padDz(g.axes[0] || 0), ly = padDz(g.axes[1] || 0), rx = padDz(g.axes[2] || 0), ry = padDz(g.axes[3] || 0);
+  const dU = B(12), dD = B(13), dL = B(14), dR = B(15);
+  if (!PAD.seen && g.buttons.some(b => b.pressed)) { PAD.seen = true; SFX.unlock(); }
+  const sc = padScope();
+  if (sc) {
+    // menus: D-pad / left stick move the highlight (repeats while held), A presses, B goes back
+    const dir = dU || ly < -0.6 ? 'up' : dD || ly > 0.6 ? 'down' : dL || lx < -0.6 ? 'left' : dR || lx > 0.6 ? 'right' : null;
+    const fresh = (dU && !PAD.prev[12]) || (dD && !PAD.prev[13]) || (dL && !PAD.prev[14]) || (dR && !PAD.prev[15]) || (dir && !PAD.lastDir);
+    if (dir && (fresh || now - PAD.navAt > 230)) { padMove(dir); PAD.navAt = now + (fresh ? 170 : 0); }
+    PAD.lastDir = dir;
+    if (AR.active && pressed(0) && !PAD.focus) padCatch();
+    else if (pressed(0)) padPress();
+    if (pressed(1)) padBack();
+    if (pressed(9) && PAD.menuMode && sc.id === 'hud-bar') { PAD.menuMode = false; padFocus(null); }
+    if (sc.id === 'worldmap' && pressed(2)) closeWorldMap();
+    PAD.move.x = PAD.move.y = 0;
+  } else {
+    if (PAD.focus) padFocus(null);
+    PAD.lastDir = null;
+    // garden: walk with the left stick or D-pad, look with the right stick
+    PAD.move.x = lx + (dR ? 1 : 0) - (dL ? 1 : 0); PAD.move.y = ly + (dD ? 1 : 0) - (dU ? 1 : 0);
+    if (pressed(10)) PAD.run = !PAD.run;
+    if (started && !AR.active && (rx || ry)) orbitBy(-rx * dt * 2.6, -ry * dt * 1.8);
+    const zoom = val(7) - val(6);            // RT zooms in, LT zooms out
+    if (started && Math.abs(zoom) > 0.08) { const off = camera.position.clone().sub(controls.target), L0 = off.length(), L1 = Math.min(controls.maxDistance, Math.max(controls.minDistance || 2, L0 * (1 - zoom * dt * 1.6))); camera.position.copy(controls.target).addScaledVector(off.normalize(), L1); }
+    const db = document.getElementById('dialog-box'), talking = db && shownEl(db), play = document.getElementById('dialog-play');
+    if (talking && pressed(1)) closeDialog();
+    if (pressed(0)) {
+      if (talking && play && shownEl(play)) { SFX.unlock(); play.click(); }
+      else if (nearThing && !GAME.open) { SFX.unlock(); nearThing.act(); }
+      else { const c = CHARS.filter(ch => ch.visible !== false).map(ch => [ch, ch.getWorldPosition(new THREE.Vector3()).distanceTo(controls.target)]).sort((a, b) => a[1] - b[1])[0]; if (c && c[1] < 6) talkTo(c[0]); }
+    }
+    if (pressed(2) && started) toggleWorldMap();
+    if (pressed(3) && started) { try { openJournal(); } catch (e) {} }
+    if (pressed(9) && started) { PAD.menuMode = true; padFocus(padFirst(document.getElementById('hud-bar'))); try { showToast(`🎮 Menu: D-pad picks a button, ${padL().a} presses it, ${padL().b} goes back to the garden.`); } catch (e) {} }
+  }
+  PAD.prev = g.buttons.map(b => b.pressed || b.value > 0.5);
+}
+// AR stage / camera game: A catches the butterfly nearest the middle of the screen
+function padCatch() {
+  if (!AR.active || !AR.flies || !AR.flies.length) return;
+  const cam = AR.xr ? camera : AR.camera, v = new THREE.Vector3(); let best = null, bd = 0.6;
+  for (const f of AR.flies) { f.getWorldPosition(v); v.project(cam); if (v.z > 1) continue; const d = Math.hypot(v.x, v.y); if (d < bd) { bd = d; best = f; } }
+  if (best) arCatch(best);
+}
+// walking: called from the main loop alongside the keyboard and touch stick
+function handlePad(dt) {
+  if (GAME.open || AR.active || LIFTS.t >= 0 || WMAP.open || padScope()) return false;
+  const mx = PAD.move.x, my = PAD.move.y, mag = Math.min(1.4, Math.hypot(mx, my)); if (mag < 0.05) return false;
+  camera.getWorldDirection(_f); _f.y = 0; _f.normalize(); _r.crossVectors(_f, camera.up).normalize();
+  const run = PAD.run || mag > 0.97, spd = (run ? 11 : 6.5) * dt * Math.min(1, mag);
+  const nx = mx / Math.max(1, mag), ny = -my / Math.max(1, mag);
+  moveFocus((_f.x * ny + _r.x * nx) * spd, (_f.z * ny + _r.z * nx) * spd); return true;
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+//  SMART GLASSES
+//  • Display glasses (XREAL, VITURE, Rokid, RayNeo, Lenovo Legion Glasses…) plugged
+//    into a phone, tablet, laptop or handheld: "Glasses mode" keeps everything inside
+//    the sharp middle of the view and enlarges text and buttons; "See-through sky"
+//    paints the sky black, so on see-through lenses the garden floats in your room
+//    (black shows as clear on these glasses).
+//  • WebXR glasses and headsets (Android XR glasses, Magic Leap 2, Snap Spectacles,
+//    Apple Vision Pro, Meta Quest, Pico): the garden opens all around you; on
+//    see-through glasses it is drawn without a sky so you still see your room.
+//  Turn on with the 👓 button, or open the page with ?glasses=1 (?glasses=0 turns it off).
+// ═════════════════════════════════════════════════════════════════════════════
+const GLASSES = { on: false, clear: false, xrVR: false, xrAR: false, session: null, local: false, saved: null };
+(function () {
+  let q = null; try { q = new URLSearchParams(location.search).get('glasses'); } catch (e) {}
+  let st = {}; try { st = JSON.parse(localStorage.getItem('nvw:glasses') || '{}') || {}; } catch (e) {}
+  if (q === '1') st = { on: true, clear: st.clear ?? true }; if (q === '0') st = { on: false, clear: false };
+  GLASSES.on = !!st.on; GLASSES.clear = !!st.clear;
+})();
+function glassesSave() { try { localStorage.setItem('nvw:glasses', JSON.stringify({ on: GLASSES.on, clear: GLASSES.clear })); } catch (e) {} }
+function glassesSky(clear) {
+  // black sky + black fog: on see-through display glasses black is transparent, so the room shows through
+  if (clear) {
+    if (!GLASSES.saved) GLASSES.saved = { bg: scene.background, fog: scene.fog ? scene.fog.color.clone() : null, near: scene.fog?.near, far: scene.fog?.far };
+    sky.visible = false; scene.background = new THREE.Color(0x000000);
+    if (scene.fog) { scene.fog.color.set(0x000000); scene.fog.near = 40; scene.fog.far = 130; }
+  } else if (GLASSES.saved) {
+    sky.visible = true; scene.background = GLASSES.saved.bg;
+    if (scene.fog && GLASSES.saved.fog) { scene.fog.color.copy(GLASSES.saved.fog); scene.fog.near = GLASSES.saved.near; scene.fog.far = GLASSES.saved.far; }
+    GLASSES.saved = null;
+  }
+}
+function glassesApply() {
+  document.body.classList.toggle('glasses', GLASSES.on);
+  glassesSky(GLASSES.on && GLASSES.clear);
+  const b = document.getElementById('glasses-hud'); if (b) b.classList.toggle('on', GLASSES.on);
+  glassesRender();
+}
+window.setGlasses = (on, clear) => {
+  if (on !== undefined) GLASSES.on = !!on; if (clear !== undefined) GLASSES.clear = !!clear;
+  glassesSave(); glassesApply();
+  try { showToast(GLASSES.on ? `👓 Glasses mode on${GLASSES.clear ? ' · see-through sky' : ''}. A Bluetooth game controller makes it easiest to play.` : '👓 Glasses mode off.'); } catch (e) {}
+};
+
+// ─── Glasses window ─────────────────────────────────────────────────────────
+function glassesRender() {
+  const d = document.getElementById('glasses-dlg'); if (!d) return;
+  d.querySelector('#gl-mode').checked = GLASSES.on; d.querySelector('#gl-clear').checked = GLASSES.clear;
+  const xr = d.querySelector('#gl-xr'), note = d.querySelector('#gl-xr-note');
+  xr.style.display = GLASSES.xrAR || GLASSES.xrVR ? 'inline-block' : 'none';
+  xr.textContent = GLASSES.xrAR && !GLASSES.xrVR ? '👓 Step into the garden (glasses)' : '🥽 Step into the garden (VR)';
+  note.textContent = GLASSES.xrAR || GLASSES.xrVR ? 'Your device supports WebXR. Pinch, tap or pull a trigger to talk, play and teleport; a controller\'s thumbsticks walk and turn.'
+    : 'Open this page in your glasses\' own browser (Android XR, Magic Leap 2, Snap Spectacles, Vision Pro, Quest) to step inside. On display glasses, just use Glasses mode above.';
+  const pad = d.querySelector('#gl-pad');
+  pad.textContent = PAD.idx >= 0 ? `🎮 Controller connected (${PAD.kind === 'ps' ? 'PlayStation' : PAD.kind === 'xbox' ? 'Xbox' : PAD.kind === 'switch' ? 'Switch' : 'game controller'}).` : '🎮 No controller yet: pair an Xbox, PlayStation or Switch controller over Bluetooth (or plug it in) and press any button.';
+}
+window.openGlasses = () => { const d = document.getElementById('glasses-dlg'); if (!d) return; glassesRender(); try { d.showModal(); } catch (e) { d.setAttribute('open', ''); } setTimeout(() => { if (PAD.idx >= 0) padFocus(padFirst(d)); }, 60); };
+window.closeGlasses = () => { const d = document.getElementById('glasses-dlg'); if (d) { try { d.close(); } catch (e) { d.removeAttribute('open'); } } };
+
+// ─── WebXR: glasses that only do "immersive-ar" (see-through) get their own entry ─
+async function glassesXR() {
+  if (!navigator.xr) return;
+  GLASSES.xrVR = await navigator.xr.isSessionSupported('immersive-vr').catch(() => false);
+  GLASSES.xrAR = await navigator.xr.isSessionSupported('immersive-ar').catch(() => false);
+  glassesRender();
+}
+window.enterGlassesXR = async () => {
+  if (renderer.xr.isPresenting) return;
+  if (!GLASSES.xrAR || GLASSES.xrVR) { const vb = document.getElementById('VRButton'); closeGlasses(); if (vb) vb.click(); else enterXR(); return; }
+  if (!started) { try { window.__enterGarden(); } catch (e) {} }
+  closeGlasses(); SFX.unlock();
+  const opt = ['local-floor', 'bounded-floor', 'hand-tracking', 'layers'];
+  let session = null, local = false;
+  try { session = await navigator.xr.requestSession('immersive-ar', { requiredFeatures: ['local-floor'], optionalFeatures: opt }); }
+  catch (e) { try { session = await navigator.xr.requestSession('immersive-ar', { optionalFeatures: opt }); local = true; } catch (e2) { try { showToast('👓 Your glasses didn\'t open the garden (' + (e2.message || e2.name) + ').'); } catch (e3) {} return; } }
+  GLASSES.session = session; GLASSES.local = local;
+  glassesSky(true);                                   // see-through: no sky dome over your room
+  renderer.xr.setReferenceSpaceType(local ? 'local' : 'local-floor');
+  try { await renderer.xr.setSession(session); } catch (e) { GLASSES.session = null; glassesSky(GLASSES.on && GLASSES.clear); try { showToast('👓 Could not start: ' + (e.message || e.name)); } catch (e2) {} return; }
+  session.addEventListener('end', () => { GLASSES.session = null; renderer.xr.setReferenceSpaceType('local-floor'); glassesSky(GLASSES.on && GLASSES.clear); });
+};
+// with a "local" space the viewer starts at eye height instead of on the floor
+function glassesFloorOffset() { return GLASSES.session && GLASSES.local ? -1.5 : 0; }
+
+glassesApply();
+setTimeout(glassesXR, 400);
+// read-only state peek used by automated tests
+window.__nvwState = () => ({ started, x: +controls.target.x.toFixed(2), z: +controls.target.z.toFixed(2), map: !!WMAP.open, sky: sky.visible, pad: PAD.idx, glasses: GLASSES.on });
 
 // ═════════════════════════════════════════════════════════════════════════════
 //  TOGETHER — multiplayer presence, chat, weekly events & live readings
@@ -5023,11 +5352,15 @@ window.startCameraAR = async () => {
 };
 async function startXRAR() {
   try {
-    const session = await navigator.xr.requestSession('immersive-ar', { requiredFeatures: ['hit-test'], optionalFeatures: ['dom-overlay', 'local-floor'], domOverlay: { root: sEl('ar-hud') } });
+    const session = await navigator.xr.requestSession('immersive-ar', { optionalFeatures: ['hit-test', 'dom-overlay', 'local-floor', 'hand-tracking'], domOverlay: { root: sEl('ar-hud') } });
     AR.xr = true; AR.placed = false; AR.stage.visible = false; AR.anchor.visible = false;
     renderer.xr.setReferenceSpaceType('local'); await renderer.xr.setSession(session);
-    const viewer = await session.requestReferenceSpace('viewer'); AR.hitSource = await session.requestHitTestSource({ space: viewer });
-    sEl('ar-note').textContent = 'Point at the floor or a table, then tap to place Nia.';
+    try { const viewer = await session.requestReferenceSpace('viewer'); AR.hitSource = await session.requestHitTestSource({ space: viewer }); } catch (e) { AR.hitSource = null; }
+    if (AR.hitSource) sEl('ar-note').textContent = 'Point at the floor or a table, then tap to place Nia.';
+    else {   // smart glasses without surface finding: put the stage a little in front of you
+      AR.anchor.position.set(0, -1.15, -1.7); AR.anchor.scale.setScalar(0.7); AR.anchor.visible = true; AR.placed = true;
+      sEl('ar-note').textContent = 'Tap or pinch the butterflies to catch them!'; if (!AR.game?.running) arStart();
+    }
     const c = renderer.xr.getController(0); AR.anchor.parent || AR.scene.add(AR.anchor);
     const onSel = () => {
       if (!AR.placed && AR.reticle.visible) { AR.anchor.position.setFromMatrixPosition(AR.reticle.matrix); AR.anchor.scale.setScalar(0.75); AR.anchor.visible = true; AR.placed = true; sEl('ar-note').textContent = 'Tap the butterflies to catch them!'; if (!AR.game?.running) arStart(); return; }

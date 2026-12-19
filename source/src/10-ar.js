@@ -107,11 +107,15 @@ window.startCameraAR = async () => {
 };
 async function startXRAR() {
   try {
-    const session = await navigator.xr.requestSession('immersive-ar', { requiredFeatures: ['hit-test'], optionalFeatures: ['dom-overlay', 'local-floor'], domOverlay: { root: sEl('ar-hud') } });
+    const session = await navigator.xr.requestSession('immersive-ar', { optionalFeatures: ['hit-test', 'dom-overlay', 'local-floor', 'hand-tracking'], domOverlay: { root: sEl('ar-hud') } });
     AR.xr = true; AR.placed = false; AR.stage.visible = false; AR.anchor.visible = false;
     renderer.xr.setReferenceSpaceType('local'); await renderer.xr.setSession(session);
-    const viewer = await session.requestReferenceSpace('viewer'); AR.hitSource = await session.requestHitTestSource({ space: viewer });
-    sEl('ar-note').textContent = 'Point at the floor or a table, then tap to place Nia.';
+    try { const viewer = await session.requestReferenceSpace('viewer'); AR.hitSource = await session.requestHitTestSource({ space: viewer }); } catch (e) { AR.hitSource = null; }
+    if (AR.hitSource) sEl('ar-note').textContent = 'Point at the floor or a table, then tap to place Nia.';
+    else {   // smart glasses without surface finding: put the stage a little in front of you
+      AR.anchor.position.set(0, -1.15, -1.7); AR.anchor.scale.setScalar(0.7); AR.anchor.visible = true; AR.placed = true;
+      sEl('ar-note').textContent = 'Tap or pinch the butterflies to catch them!'; if (!AR.game?.running) arStart();
+    }
     const c = renderer.xr.getController(0); AR.anchor.parent || AR.scene.add(AR.anchor);
     const onSel = () => {
       if (!AR.placed && AR.reticle.visible) { AR.anchor.position.setFromMatrixPosition(AR.reticle.matrix); AR.anchor.scale.setScalar(0.75); AR.anchor.visible = true; AR.placed = true; sEl('ar-note').textContent = 'Tap the butterflies to catch them!'; if (!AR.game?.running) arStart(); return; }

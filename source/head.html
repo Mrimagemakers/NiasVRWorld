@@ -510,6 +510,38 @@ body.ar-on #worldmap { display:none !important; }
 .title-actions button { background: linear-gradient(135deg, #7B2CBF, #5A189A); color: #FFF3C4; border: 2px solid #fff; box-shadow: 0 4px 14px rgba(60,10,110,0.35); }
 .tip { color: #3D1466; background: rgba(255,250,235,0.8); padding: 0.25rem 0.9rem; border-radius: 999px; font-weight: 700; }
 .publisher-bar { color: #fff !important; opacity: 1 !important; font-weight: 800; letter-spacing: 1px; text-shadow: 0 1px 3px rgba(40,10,70,0.9), 0 0 10px rgba(40,10,70,0.6); white-space: normal; padding: 0 1rem; }
+
+/* ── Game controllers & smart glasses ── */
+.pad-focus { outline: 4px solid #FFD700 !important; outline-offset: 3px; box-shadow: 0 0 0 7px rgba(255,215,0,0.35), 0 0 22px rgba(255,215,0,0.6) !important; }
+#glasses-xr-btn { position: fixed; bottom: 1.4rem; left: 50%; transform: translateX(-50%); z-index: 30; background: linear-gradient(135deg,#7B2CBF,#3C096C); color: #FFF3C4; border: 2px solid #FFD700; border-radius: 999px; padding: 0.7rem 1.4rem; font: 900 1rem 'Nunito', sans-serif; cursor: pointer; }
+#glasses-hud.on { background: linear-gradient(135deg,#FFD700,#FFB300); color: #3C096C; }
+#glasses-dlg { max-width: min(560px, 92vw); border: 3px solid #FFD700; border-radius: 22px; padding: 1.2rem 1.4rem; background: linear-gradient(160deg,#2a0c4e,#14062a); color: #FFF3C4; font-family: 'Nunito', sans-serif; }
+#glasses-dlg::backdrop { background: rgba(10,0,25,0.6); }
+#glasses-dlg h2 { margin: 0 0 0.6rem; color: #FFD700; font-size: 1.35rem; }
+#glasses-dlg h3 { margin: 1rem 0 0.35rem; font-size: 1rem; color: #FFE27A; }
+#glasses-dlg p, #glasses-dlg label { font-size: 0.92rem; line-height: 1.4; }
+#glasses-dlg label { display: flex; gap: 0.55rem; align-items: flex-start; margin: 0.35rem 0; cursor: pointer; }
+#glasses-dlg input[type=checkbox] { width: 1.2rem; height: 1.2rem; accent-color: #FFD700; flex: none; margin-top: 0.1rem; }
+#glasses-dlg .gl-grid { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 0.8rem; font-size: 0.85rem; margin-top: 0.4rem; }
+#glasses-dlg .gl-grid b { color: #FFD700; }
+#glasses-dlg button { background: linear-gradient(135deg,#7B2CBF,#5A189A); color: #FFF3C4; border: 2px solid #FFD700; border-radius: 999px; padding: 0.5rem 1.1rem; font: 800 0.92rem 'Nunito', sans-serif; cursor: pointer; margin-top: 0.4rem; }
+#glasses-dlg .gl-done { display: block; margin: 1rem auto 0; }
+body.pad-on #joystick, body.pad-on #touch-look, body.pad-on #act-btn { display: none !important; }
+/* display glasses: keep everything in the sharp middle of the view, a bit larger */
+body.glasses { --gx: 7vw; --gy: 7vh; }
+body.glasses #hud { top: var(--gy) !important; }
+body.glasses #book-link { top: var(--gy) !important; left: var(--gx) !important; }
+body.glasses #hud-bar { top: calc(var(--gy) + 3.4rem) !important; left: var(--gx) !important; }
+body.glasses #minimap { top: var(--gy) !important; right: var(--gx) !important; }
+body.glasses #controls-hint { bottom: var(--gy) !important; }
+body.glasses #emotes { bottom: calc(var(--gy) + 3.2rem) !important; right: var(--gx) !important; }
+body.glasses #chat { bottom: calc(var(--gy) + 3rem) !important; left: var(--gx) !important; }
+body.glasses #xr-btn, body.glasses #VRButton { bottom: var(--gy) !important; right: var(--gx) !important; }
+body.glasses #glasses-xr-btn { bottom: calc(var(--gy) + 3rem) !important; }
+body.glasses #near-hint { bottom: calc(var(--gy) + 5rem) !important; }
+body.glasses #act-btn { bottom: calc(var(--gy) + 8rem) !important; }
+body.glasses #toast { top: calc(var(--gy) + 6rem) !important; }
+body.glasses .hb, body.glasses .panel, body.glasses #dialog-box { font-size: 1.08em; }
 </style>
 </head>
 <body>
@@ -586,7 +618,7 @@ body.ar-on #worldmap { display:none !important; }
       <div class="char-badge">🐦 Pip</div>
       <div class="char-badge">🦌 Daisy</div>
     </div>
-    <div class="title-actions"><button onclick="window.__afterStart='ar';startGame()">🦋 AR: Catch the Number Butterflies</button><button onclick="window.__afterStart='events';startGame()">📅 Story Library Events</button></div>
+    <div class="title-actions"><button onclick="window.__afterStart='ar';startGame()">🦋 AR: Catch the Number Butterflies</button><button onclick="window.__afterStart='events';startGame()">📅 Story Library Events</button><button onclick="openGlasses()">👓 Smart glasses &amp; 🎮 controllers</button></div>
     <p class="tip">🖥️ WASD / Mouse &nbsp;·&nbsp; 📱 Touch joystick &nbsp;·&nbsp; 🥽 VR headset ready</p>
   </div>
 
@@ -599,6 +631,7 @@ body.ar-on #worldmap { display:none !important; }
 <div id="controls-hint"><div id="controls-text">🖱️ Drag to look &nbsp;·&nbsp; WASD to walk &nbsp;·&nbsp; Shift to run &nbsp;·&nbsp; E or click to talk</div></div>
 <div id="book-link"><a href="https://www.amazon.com/Number-Garden-Bright-Minds-Explorers/dp/B0GDCNBFYL/" target="_blank" rel="noopener">📚 Get the Book!</a></div>
 <button id="xr-btn" onclick="enterXR()" style="display:none;">🥽 Enter VR</button>
+<button id="glasses-xr-btn" onclick="enterGlassesXR()" style="display:none;">👓 Enter with glasses</button>
 
 <!-- Touch joystick (mobile) -->
 <div id="touch-controls">
@@ -621,12 +654,37 @@ body.ar-on #worldmap { display:none !important; }
 </div>
 
 
+
+<dialog id="glasses-dlg" aria-label="Smart glasses and game controllers">
+  <h2>👓 Smart glasses &amp; 🎮 controllers</h2>
+  <h3>Display glasses (XREAL, VITURE, Rokid, RayNeo…)</h3>
+  <p>Plug your glasses into a phone, tablet, laptop or game handheld, open this page, and turn these on:</p>
+  <label><input type="checkbox" id="gl-mode" onchange="setGlasses(this.checked)"> <span><b>Glasses mode</b> — keeps buttons and words in the sharp middle of your view, a little bigger.</span></label>
+  <label><input type="checkbox" id="gl-clear" onchange="setGlasses(undefined, this.checked)"> <span><b>See-through sky</b> — the sky turns black, which your glasses show as clear, so the garden floats in your room.</span></label>
+  <h3>Glasses and headsets with their own browser</h3>
+  <p id="gl-xr-note"></p>
+  <button id="gl-xr" onclick="enterGlassesXR()" style="display:none">👓 Step into the garden</button>
+  <h3>Game controllers</h3>
+  <p id="gl-pad"></p>
+  <div class="gl-grid">
+    <b>Left stick / D-pad</b><span>walk (push all the way to run)</span>
+    <b>Right stick</b><span>look around</span>
+    <b>A · ✕</b><span>talk, play, press</span>
+    <b>B · ○</b><span>back / close</span>
+    <b>X · □</b><span>world map</span>
+    <b>Y · △</b><span>journal</span>
+    <b>LT / RT</b><span>zoom out / in</span>
+    <b>Menu · Options</b><span>pick a button at the side of the screen</span>
+  </div>
+  <button class="gl-done" onclick="closeGlasses()">Done</button>
+</dialog>
 <div id="hud-bar">
   <button class="hb hb-map" onclick="openWorldMap()">🗺️ Map · Travel</button>
   <button class="hb" onclick="openJournal()">📖 Journal</button>
   <button class="hb" onclick="openEvents()">📅 Events</button>
   <button class="hb" onclick="openAR()">🦋 AR Game</button>
   <button class="hb" onclick="goToLibrary()">📚 Library</button>
+  <button class="hb" id="glasses-hud" onclick="openGlasses()">👓 Glasses</button>
   <span class="hb stat" id="hud-stars">⭐ 0</span>
   <span class="hb stat" id="hud-eights" title="Golden 8s found">8️⃣ 0/24</span>
   <span class="hb stat" id="hud-people">👥 1</span>

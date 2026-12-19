@@ -259,10 +259,16 @@ let xrControllers = [];
 async function initXR() {
   if (!navigator.xr) return;
   const ok = await navigator.xr.isSessionSupported('immersive-vr').catch(() => false);
-  if (!ok) { document.getElementById('xr-btn').style.display = 'block'; return; }
-  const { VRButton } = await import('three/addons/webxr/VRButton.js');
-  const btn = VRButton.createButton(renderer); btn.id = 'VRButton'; document.body.appendChild(btn);
-  document.getElementById('xr-btn').style.display = 'none';
+  const okAR = await navigator.xr.isSessionSupported('immersive-ar').catch(() => false);
+  if (!ok && !okAR) { document.getElementById('xr-btn').style.display = 'block'; return; }
+  if (ok) {
+    const { VRButton } = await import('three/addons/webxr/VRButton.js');
+    const btn = VRButton.createButton(renderer); btn.id = 'VRButton'; document.body.appendChild(btn);
+    document.getElementById('xr-btn').style.display = 'none';
+  } else if (!isMobile || /Spectacles|Magic ?Leap|Android XR|XR ?Glass|Glasses|Lynx|Vision/i.test(navigator.userAgent)) {
+    // see-through smart glasses that only offer "immersive-ar": step into the garden with no sky
+    document.getElementById('glasses-xr-btn').style.display = 'block'; document.getElementById('xr-btn').style.display = 'none';
+  } else { document.getElementById('xr-btn').style.display = 'block'; }
   for (let i = 0; i < 2; i++) {
     const c = renderer.xr.getController(i); dolly.add(c); xrControllers.push(c);
     c.addEventListener('connected', (e) => { c.userData.hand = e.data && e.data.handedness; });
@@ -288,7 +294,7 @@ async function initXR() {
     if (AR.xr) return;
     ['game-panel', 'journal', 'events-panel', 'dialog-box'].forEach(id => { const e = document.getElementById(id); if (e) e.style.display = 'none'; });
     if (GAME.open) VRPANEL.show();
-    dolly.position.set(controls.target.x, groundAt(controls.target.x, controls.target.z), controls.target.z);
+    dolly.position.set(controls.target.x, groundAt(controls.target.x, controls.target.z) + glassesFloorOffset(), controls.target.z);
     camera.getWorldDirection(_f); dolly.rotation.set(0, Math.atan2(-_f.x, -_f.z), 0);   // keep facing the way you were looking
     dolly.add(camera); camera.position.set(0, 0, 0); camera.quaternion.identity(); snapReady = true;
   });
@@ -352,7 +358,7 @@ function handleXR(dt) {
       } else if (Math.abs(ax) < 0.3) snapReady = true;
     }
   }
-  if (LIFTS.t < 0) dolly.position.y += (groundAt(dolly.position.x, dolly.position.z) - dolly.position.y) * 0.3;
+  if (LIFTS.t < 0) dolly.position.y += (groundAt(dolly.position.x, dolly.position.z) + glassesFloorOffset() - dolly.position.y) * 0.3;
   updateTeleportMarker(); updateXRUI(s);
 }
 
@@ -413,7 +419,8 @@ renderer.setAnimationLoop((time, frame) => {
   const dt = Math.min(clock.getDelta(), 0.05), t = (clockT = clock.elapsedTime);
   WIND.value = t; skyMat.uniforms.time.value = t; waterNormal.offset.set(t * 0.015, t * 0.03);
   const xr = renderer.xr.isPresenting && !AR.xr;
-  if (started && !xr && !AR.active) { const mv = handleKeys(dt) | handleTouch(dt); controls.update(); if (!window.__noClamp && LIFTS.t < 0) clampFocus(); if (mv) detectLoc(); }
+  padPoll(dt);
+  if (started && !xr && !AR.active) { const mv = handleKeys(dt) | handleTouch(dt) | handlePad(dt); controls.update(); if (!window.__noClamp && LIFTS.t < 0) clampFocus(); if (mv) detectLoc(); }
   if (xr) handleXR(dt);
   updateLift(dt, xr); updateBursts(dt); VRPANEL.draw();
   if (HEART.boost > 0) { HEART.boost -= dt; HEART.mesh.scale.setScalar(1 + Math.sin(t * 8) * 0.12 + Math.min(1, HEART.boost) * 0.35); } else if (HEART.mesh) HEART.mesh.scale.setScalar(1);
