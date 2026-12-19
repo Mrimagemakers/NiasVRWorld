@@ -7,6 +7,22 @@
   <!-- PenGame sign-in gate: does nothing until switched on at pengamepublishing.com -->
   <script src="https://pengamepublishing.com/pengame-gate.js" data-item="nias-world"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Installable app (Meta Quest / SideQuest package, phones, computers) -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#5A189A">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/app/icon-192.png">
+<link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script>
+  // On Meta Quest (and in the Quest app) hide things that name other companies' headsets and controllers,
+  // as the Meta Horizon Store asks.
+  (function () {
+    var q = /OculusBrowser|Quest|Horizon ?OS/i.test(navigator.userAgent) || /[?&]app=quest\b/.test(location.search);
+    if (q) document.documentElement.classList.add('quest-app');
+    if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  })();
+</script>
 <title>Nia's Number Garden World</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap');
@@ -542,6 +558,7 @@ body.glasses #near-hint { bottom: calc(var(--gy) + 5rem) !important; }
 body.glasses #act-btn { bottom: calc(var(--gy) + 8rem) !important; }
 body.glasses #toast { top: calc(var(--gy) + 6rem) !important; }
 body.glasses .hb, body.glasses .panel, body.glasses #dialog-box { font-size: 1.08em; }
+.quest-app #glasses-hud, .quest-app #glasses-xr-btn, .quest-app .title-actions button[onclick="openGlasses()"] { display: none !important; }
 </style>
 </head>
 <body>

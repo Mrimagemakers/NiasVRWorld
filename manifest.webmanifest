@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "Nia's Number Garden World",
+  "short_name": "Nia's Garden",
+  "description": "Step into the Magic Number Garden from the book Nia and the Number Garden: meet Nia and her friends, play counting and number games, find the Golden 8s and catch number butterflies, in VR, on a screen or in AR.",
+  "start_url": "./?source=app",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#2a0c4e",
+  "theme_color": "#5A189A",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["education", "games", "kids"],
+  "icons": [
+    { "src": "assets/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/app/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/app/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
