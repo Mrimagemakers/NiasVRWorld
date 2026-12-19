@@ -23,7 +23,10 @@ bubblewrap update --skipVersionUpgrade
 # Meta Horizon Store requirements (bubblewrap's template still says 32 / jcenter)
 sed -i.bak 's/jcenter()/mavenCentral()/' build.gradle
 sed -i.bak 's/compileSdkVersion [0-9]*/compileSdkVersion 34/; s/^\(\s*\)targetSdkVersion [0-9]*/\1\/\/noinspection ExpiredTargetSdkVersion\n\1targetSdkVersion 34/' app/build.gradle
-rm -f build.gradle.bak app/build.gradle.bak
+# Bubblewrap regenerates the manifest; enforce backup protection after update.
+sed -i.bak 's/android:allowBackup="true"/android:allowBackup="false"/' app/src/main/AndroidManifest.xml
+grep -q 'android:allowBackup="false"' app/src/main/AndroidManifest.xml
+rm -f build.gradle.bak app/build.gradle.bak app/src/main/AndroidManifest.xml.bak
 bubblewrap build --skipPwaValidation
 V=$(node -p "require('./twa-manifest.json').appVersion")
 mkdir -p ../releases
