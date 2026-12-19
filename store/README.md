@@ -4,14 +4,14 @@ Everything needed to list **Nia's Number Garden World** on Meta Quest.
 
 | What | Where |
 |---|---|
-| Quest app (sideload / SideQuest / Meta upload) | [`quest/releases/NiasNumberGardenWorld-1.0.0.apk`](../quest/releases/NiasNumberGardenWorld-1.0.0.apk) |
-| App bundle (only if a store asks for .aab) | `quest/releases/NiasNumberGardenWorld-1.0.0.aab` |
+| Quest app (sideload / SideQuest / Meta upload) | [`quest/releases/NiasNumberGardenWorld-1.0.1.apk`](../quest/releases/NiasNumberGardenWorld-1.0.1.apk) |
+| App bundle (only if a store asks for .aab) | `quest/releases/NiasNumberGardenWorld-1.0.1.aab` |
 | Cover art, hero, logo, icons | [`store/art/`](art/) |
 | Screenshots, 2560×1440 | [`store/screenshots/`](screenshots/) |
 | Privacy policy page | https://mrimagemakers.github.io/NiasVRWorld/privacy.html |
 | Rebuild the app | [`quest/build.sh`](../quest/build.sh) |
 
-**App facts** — package name `com.pengamepublishing.niasgarden` (never change it), version 1.0.0 (code 1), opens in a Quest window ("2D" app mode) with **Enter VR** to step inside, Android target SDK 34, signed by PenGame Publishing, LLC.
+**App facts** — package name `com.pengamepublishing.niasgarden` (never change it), version 1.0.1 (code 2), opens in a Quest window ("2D" app mode) with **Enter VR** to step inside, Android target SDK 34, signed by PenGame Publishing, LLC.
 
 **Updates are automatic.** The app opens the live site, so anything pushed to this repo shows up in the Quest app the next time it opens. A new APK is only needed when the app's name, icon or store version changes.
 
@@ -76,19 +76,19 @@ Screenshots in `store/screenshots/` are real 2560×1440 captures from the game i
 
 ## Step 1 — SideQuest (fast, no review)
 
-1. **Test on your Quest first.** Turn on Developer Mode for the headset in the Meta Horizon phone app, connect it to a computer with the SideQuest desktop app, and drag in `NiasNumberGardenWorld-1.0.0.apk`. On the headset it appears under **Library → Unknown Sources**. Check: it opens to the title screen, **Enter the Garden** works, **Enter VR** puts you inside, the controllers teleport and talk to characters.
+1. **Test on your Quest first.** Turn on Developer Mode for the headset in the Meta Horizon phone app, connect it to a computer with the SideQuest desktop app, and drag in `NiasNumberGardenWorld-1.0.1.apk`. On the headset it appears under **Library → Unknown Sources**. Check: it opens to the title screen, **Enter the Garden** works, **Enter VR** puts you inside, the controllers teleport and talk to characters.
 2. Sign in at **sidequestvr.com** and open the **Developer Portal** → create a developer profile → **Create App**.
 3. Fill in the name, short and long descriptions, tags, and the website from above. Upload the banner, square cover, icon and 4–8 screenshots.
 4. **APK:** give SideQuest this direct download link —
-   `https://github.com/Mrimagemakers/NiasVRWorld/raw/main/quest/releases/NiasNumberGardenWorld-1.0.0.apk`
-   (or upload the file). Version 1.0.0.
+   `https://github.com/Mrimagemakers/NiasVRWorld/raw/main/quest/releases/NiasNumberGardenWorld-1.0.1.apk`
+   (or upload the file). Version 1.0.1.
 5. Set the listing to **Private** first, try installing it from SideQuest on your headset, then switch it to **Public**.
 
 ## Step 2 — Meta Horizon Store (reviewed)
 
 1. Go to **developers.meta.com/horizon**, create (or join) the **PenGame Publishing** organization and verify it. Meta requires a verified account and a payment method on file even for free apps.
 2. **Create New App** → choose **Meta Horizon Store** → platform **Meta Quest (Android)** → name **Nia's Number Garden World**.
-3. **Upload the build:** in the dashboard go to **Distribution → Builds → Upload** and pick `NiasNumberGardenWorld-1.0.0.apk`, release channel **ALPHA** first. Add your own account as an alpha tester and install it from the headset's Store to make sure it works.
+3. **Upload the build:** in the dashboard go to **Distribution → Builds → Upload** and pick `NiasNumberGardenWorld-1.0.1.apk`, release channel **ALPHA** first. Add your own account as an alpha tester and install it from the headset's Store to make sure it works.
 4. **Store listing (Distribution → Store Listing):** copy, art and screenshots from above; privacy policy URL `https://mrimagemakers.github.io/NiasVRWorld/privacy.html`; support email; comfort, play modes, input and devices from above.
 5. **Age rating:** complete the IARC questionnaire (no violence, no user chat, no purchases, no ads, no data collection). Answer the target-audience questions to say the app is designed for children; Meta applies extra review to apps for young users.
 6. **Data use / privacy questions:** "No data collected" (see above).
@@ -100,7 +100,7 @@ Screenshots in `store/screenshots/` are real 2560×1440 captures from the game i
 - [ ] Keep the PenGame sign-in gate switched **off** for this game while it is in review, or describe the sign-in in the listing and privacy policy.
 - [x] Add support email to the listing copy.
 - [ ] Confirm the child's intended Quest audience with the publisher and complete Meta's age-group self-certification accurately. Quest's supported child age group is 10–12; do not market the headset version to children below the supported age.
-- [ ] Build and verify a newly signed APK from the backup-disabled manifest with the original signing key. The committed 1.0.0 APK predates this source fix; do not treat it as remediated.
+- [x] Build and verify a newly signed APK from the backup-disabled manifest with the original signing key — done: `NiasNumberGardenWorld-1.0.1.apk` (version code 2, backup off, original key `51:CE:63…3F:6C`). The old 1.0.0 files were removed.
 - [ ] Confirm third-party requests and any account/social/commerce functionality in the actual live Quest build before completing privacy and rating questions.
 - [ ] Inside the Quest app, buttons that mention other companies' controllers, glasses or headsets are hidden automatically (Meta's rules forbid showing them). Keep it that way in future changes.
 

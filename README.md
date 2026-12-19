@@ -25,7 +25,7 @@ Play in any modern browser on desktop, phone, tablet, or VR headset (Meta Quest,
 
 ## Meta Quest app (SideQuest & Meta Horizon Store)
 The game installs as a Quest app that opens this site in a Quest window, with **Enter VR** to step inside.
-- Signed app: `quest/releases/NiasNumberGardenWorld-1.0.0.apk` (package `com.pengamepublishing.niasgarden`)
+- Signed app: `quest/releases/NiasNumberGardenWorld-1.0.1.apk` (package `com.pengamepublishing.niasgarden`)
 - Store art, screenshots, listing copy and step-by-step submission guide: [`store/README.md`](store/README.md)
 - Privacy policy: [`privacy.html`](privacy.html)
 - App project and rebuild script: `quest/` (the signing key is kept outside the repo)
