@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.pengamepublishing.niasgarden",
+        "sha256_cert_fingerprints": ["51:CE:63:0E:31:9B:18:DB:39:BF:CC:3D:3D:C4:9F:F6:5B:D5:46:B7:21:60:4E:F3:59:60:BB:85:8F:6F:3F:6C"]
+      }
+    }]

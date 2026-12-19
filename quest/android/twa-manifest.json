@@ -1,0 +1,50 @@
+{
+  "packageId": "com.pengamepublishing.niasgarden",
+  "host": "mrimagemakers.github.io",
+  "name": "Nia's Number Garden World",
+  "launcherName": "Nia's Garden",
+  "display": "standalone",
+  "themeColor": "#5A189A",
+  "themeColorDark": "#5A189A",
+  "navigationColor": "#2A0C4E",
+  "navigationColorDark": "#2A0C4E",
+  "navigationDividerColor": "#2A0C4E",
+  "navigationDividerColorDark": "#2A0C4E",
+  "backgroundColor": "#2A0C4E",
+  "enableNotifications": false,
+  "startUrl": "/NiasVRWorld/?source=app&app=quest",
+  "iconUrl": "https://mrimagemakers.github.io/NiasVRWorld/assets/app/icon-512.png",
+  "maskableIconUrl": "https://mrimagemakers.github.io/NiasVRWorld/assets/app/maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "android"
+  },
+  "appVersionCode": 1,
+  "appVersion": "1.0.0",
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://mrimagemakers.github.io/NiasVRWorld/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": true,
+  "horizonOSAppMode": "2D",
+  "fullScopeUrl": "https://mrimagemakers.github.io/NiasVRWorld/",
+  "minSdkVersion": 23,
+  "orientation": "landscape",
+  "fingerprints": [
+    {
+      "name": "release",
+      "value": "51:CE:63:0E:31:9B:18:DB:39:BF:CC:3D:3D:C4:9F:F6:5B:D5:46:B7:21:60:4E:F3:59:60:BB:85:8F:6F:3F:6C"
+    }
+  ],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "protocolHandlers": [],
+  "fileHandlers": []
+}
