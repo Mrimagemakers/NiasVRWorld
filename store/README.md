@@ -69,12 +69,15 @@ Key art: Nia (from the book's Deluxe Edition cover) in the game's Magic Number G
 | `mini-landscape-1080x360.png` | 1080×360 | Meta mini landscape |
 | `logo-transparent.png` | 3077×1061 | Meta logo (transparent, under the 9000×1440 limit) |
 | `icon-512x512.png` | 512×512 | Meta icon (same pink 8 as the app's launcher icon) |
-| `spatialized-icon-180x180.png` | 180×180 | Meta spatialized icon (transparent round badge) |
+| `spatialized-background-512x512.png` | 512×512 | Meta Spatialized Tile — background layer (solid garden) |
+| `spatialized-foreground-512x512.png` | 512×512 | Meta Spatialized Tile — foreground layer (Nia, transparent, face inside the 392×392 safe area, no shadow) |
+| `spatialized-background-180x180.png`, `spatialized-foreground-180x180.png` | 180×180 | Same two layers, if the form asks for 180×180 |
+| `360-preview-equirect-7680x3840.jpg` | 7680×3840 | Meta 360 Preview (equirectangular, 2.16 MB, under the 2.3 MB cap): a real 360° render from the Magic Gate at 1.7 m eye height, no text |
 | `icon-256x256.png` | 256×256 | SideQuest / extra |
 | `sidequest-banner-1920x1080.png` | 1920×1080 | SideQuest banner |
 
 Every cover keeps the title between 20% and 70% of the height (out of the top 20% and bottom 30%), has no extra text, prices or badges, and uses the same design across sizes, as Meta's asset guidelines ask.
-Screenshots in `store/screenshots/` are real 2560×1440 captures from the game in its Quest mode, with no logos or watermarks. Captures taken inside the headset (Meta button → camera) make good extra screenshots and a trailer.
+Screenshots in `store/screenshots/` (10, pick any 5 for Meta) are real 2560×1440 captures from the game in its Quest mode, with no logos or watermarks. Captures taken inside the headset (Meta button → camera) make good extra screenshots and a trailer.
 
 ---|---|---|
 | `cover-landscape-2560x1440.png` | 2560×1440 | Meta cover landscape |
@@ -87,7 +90,7 @@ Screenshots in `store/screenshots/` are real 2560×1440 captures from the game i
 | `sidequest-banner-1920x1080.png` | 1920×1080 | SideQuest banner |
 
 All cover art keeps the title out of the top and bottom 20%, carries no extra text or badges, and spells the name exactly as above.
-Screenshots in `store/screenshots/` are real 2560×1440 captures from the game in its Quest mode. Captures taken inside the headset (Meta button → camera) make good extra screenshots and a trailer.
+Screenshots in `store/screenshots/` (10, pick any 5 for Meta) are real 2560×1440 captures from the game in its Quest mode. Captures taken inside the headset (Meta button → camera) make good extra screenshots and a trailer.
 
 ---
 
