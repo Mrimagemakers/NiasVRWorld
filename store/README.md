@@ -58,8 +58,25 @@ Step into Nia's Magic Number Garden and play your way through math!
 
 ## Art in `store/art/`
 
+Key art: Nia (from the book's Deluxe Edition cover) in the game's Magic Number Garden, with the title spelled exactly as the app name. Rebuild with `store/tools/keyart.py`.
+
 | File | Size | Used for |
 |---|---|---|
+| `hero-3000x900.png` | 3000×900 | Meta hero cover (title centred, inside the middle 80%) |
+| `cover-landscape-2560x1440.png` | 2560×1440 | Meta cover landscape |
+| `cover-square-1440x1440.png` | 1440×1440 | Meta cover square, SideQuest square |
+| `cover-portrait-1008x1440.png` | 1008×1440 | Meta cover portrait |
+| `mini-landscape-1080x360.png` | 1080×360 | Meta mini landscape |
+| `logo-transparent.png` | 3077×1061 | Meta logo (transparent, under the 9000×1440 limit) |
+| `icon-512x512.png` | 512×512 | Meta icon (same pink 8 as the app's launcher icon) |
+| `spatialized-icon-180x180.png` | 180×180 | Meta spatialized icon (transparent round badge) |
+| `icon-256x256.png` | 256×256 | SideQuest / extra |
+| `sidequest-banner-1920x1080.png` | 1920×1080 | SideQuest banner |
+
+Every cover keeps the title between 20% and 70% of the height (out of the top 20% and bottom 30%), has no extra text, prices or badges, and uses the same design across sizes, as Meta's asset guidelines ask.
+Screenshots in `store/screenshots/` are real 2560×1440 captures from the game in its Quest mode, with no logos or watermarks. Captures taken inside the headset (Meta button → camera) make good extra screenshots and a trailer.
+
+---|---|---|
 | `cover-landscape-2560x1440.png` | 2560×1440 | Meta cover landscape |
 | `cover-square-1440x1440.png` | 1440×1440 | Meta cover square, SideQuest square |
 | `cover-portrait-1008x1440.png` | 1008×1440 | Meta cover portrait |
