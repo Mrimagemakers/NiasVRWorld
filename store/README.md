@@ -75,6 +75,9 @@ Key art: Nia (from the book's Deluxe Edition cover) in the game's Magic Number G
 | `360-preview-equirect-7680x3840.jpg` | 7680×3840 | Meta 360 Preview (equirectangular, 2.16 MB, under the 2.3 MB cap): a real 360° render from the Magic Gate at 1.7 m eye height, no text |
 | `icon-256x256.png` | 256×256 | SideQuest / extra |
 | `sidequest-banner-1920x1080.png` | 1920×1080 | SideQuest banner |
+| `trailer-cover-2560x1440.png` | 2560×1440 | Meta trailer cover image (same design as the landscape cover) |
+
+**Trailer:** `NiasNumberGardenWorld-trailer-1080p.mp4` (44.5 s, 1920×1080, 30 fps, H.264 + AAC, original music). It's kept out of the repo because of its size (83 MB); rebuild it with `store/tools/trailer.py` and `store/tools/music.py`. It uses real in-game screenshots with camera moves and captions; footage recorded inside the Quest headset would make a stronger second version.
 
 Every cover keeps the title between 20% and 70% of the height (out of the top 20% and bottom 30%), has no extra text, prices or badges, and uses the same design across sizes, as Meta's asset guidelines ask.
 Screenshots in `store/screenshots/` (10, pick any 5 for Meta) are real 2560×1440 captures from the game in its Quest mode, with no logos or watermarks. Captures taken inside the headset (Meta button → camera) make good extra screenshots and a trailer.
@@ -88,6 +91,9 @@ Screenshots in `store/screenshots/` (10, pick any 5 for Meta) are real 2560×144
 | `logo-transparent.png` | 2180×712 | Meta logo (transparent) |
 | `icon-512x512.png`, `icon-256x256.png` | 512 / 256 | Store icons |
 | `sidequest-banner-1920x1080.png` | 1920×1080 | SideQuest banner |
+| `trailer-cover-2560x1440.png` | 2560×1440 | Meta trailer cover image (same design as the landscape cover) |
+
+**Trailer:** `NiasNumberGardenWorld-trailer-1080p.mp4` (44.5 s, 1920×1080, 30 fps, H.264 + AAC, original music). It's kept out of the repo because of its size (83 MB); rebuild it with `store/tools/trailer.py` and `store/tools/music.py`. It uses real in-game screenshots with camera moves and captions; footage recorded inside the Quest headset would make a stronger second version.
 
 All cover art keeps the title out of the top and bottom 20%, carries no extra text or badges, and spells the name exactly as above.
 Screenshots in `store/screenshots/` (10, pick any 5 for Meta) are real 2560×1440 captures from the game in its Quest mode. Captures taken inside the headset (Meta button → camera) make good extra screenshots and a trailer.
