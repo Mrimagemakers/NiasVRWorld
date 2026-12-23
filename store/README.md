@@ -58,7 +58,7 @@ Step into Nia's Magic Number Garden and play your way through math!
 
 ## Art in `store/art/`
 
-Key art: Nia (from the book's Deluxe Edition cover) in the game's Magic Number Garden, with the title spelled exactly as the app name. Rebuild with `store/tools/keyart.py`.
+Key art: cinematic, film-style art of Nia in a sunlit Magic Number Garden, generated with Meshy (GPT Image 2) from the book's Nia and the game's garden, then upscaled. The text-free originals are in `store/art/source/`. Covers rebuild with `store/tools/keyart_cinematic.py`.
 
 | File | Size | Used for |
 |---|---|---|
