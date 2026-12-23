@@ -125,7 +125,7 @@ const GATE = {};
   // benches & lanterns
   for (let i = 0; i < 4; i++) {
     const a = i / 4 * TAU + Math.PI / 4, bx = Math.sin(a) * 6.6, bz = Math.cos(a) * 6.6;
-    const b = grp(g); b.position.set(bx, 0, bz); b.rotation.y = a + Math.PI;
+    const b = grp(g); b.position.set(bx, 0, bz); b.rotation.y = a + Math.PI; PROPS.benches.push(b);
     for (let k = 0; k < 4; k++) { const s = mk(new THREE.BoxGeometry(2.2, 0.07, 0.16), woodMat, b); s.position.set(0, 0.52, -0.25 + k * 0.17); }
     for (let k = 0; k < 3; k++) { const s = mk(new THREE.BoxGeometry(2.2, 0.14, 0.05), woodMat, b); s.position.set(0, 0.75 + k * 0.17, -0.36); s.rotation.x = -0.12; }
     for (const s of [-1, 1]) { const leg = mk(tube([[s * 0.95, 0, 0.2], [s * 0.95, 0.5, 0.15], [s * 0.95, 0.5, -0.3], [s * 0.95, 1.15, -0.42]], 0.035, 12, 6), std(0x2D3B2F, 0.4, 0.7), b); }
@@ -134,6 +134,7 @@ const GATE = {};
     mk(lathe([[0.22, 0], [0.18, 0.25], [0.07, 0.4], [0.06, 3.0], [0.1, 3.1], [0.001, 3.12]], 16), std(0x2D3B2F, 0.4, 0.7), lamp);
     const lan = mk(new THREE.SphereGeometry(0.26, 20, 16), new THREE.MeshPhysicalMaterial({ color: 0xFFF5D0, emissive: 0xFFC56B, emissiveIntensity: 1.6, roughness: 0.2, transmission: 0, clearcoat: 1 }), lamp, false); lan.position.y = 3.35;
     mk(new THREE.ConeGeometry(0.34, 0.3, 16), std(0x2D3B2F, 0.4, 0.7), lamp).position.y = 3.7;
+    PROPS.lamps.push({ g: lamp, lan });
   }
   ANIM.push((t) => { waterNormal.offset.set(t * 0.02, t * 0.035); sheetMat.normalMap.offset.y = -t * 0.6; });
   // spray droplets

@@ -1,3 +1,5 @@
+// Realistic Meshy props replace these procedural shapes once loaded (see 04e-meshy-props.js)
+const PROPS = { trees: [], bushes: [], rocks: null, benches: [], lamps: [] };
 // ═════════════════════════════════════════════════════════════════════════════
 //  NATURE — grass, trees, flowers, bushes, rocks, sparkles, butterflies
 // ═════════════════════════════════════════════════════════════════════════════
@@ -117,7 +119,7 @@ function plantTrees(list) {
       const tr = new THREE.InstancedMesh(P.trunk, barkMat, sub.length), lf = new THREE.InstancedMesh(P.leaves, canopyMat, sub.length);
       const far = pi >= 5; tr.castShadow = lf.castShadow = !far; tr.receiveShadow = lf.receiveShadow = true;
       sub.forEach((t, i) => { const y = H(t.x, t.z) - 0.1; setInst(tr, i, t.x, y, t.z, t.ry, t.s); setInst(lf, i, t.x, y, t.z, t.ry, t.s); lf.setColorAt(i, _c.setHex(t.tint ?? 0xffffff)); });
-      scene.add(tr, lf); return [tr, lf];
+      PROPS.trees.push({ pi, tr, lf }); scene.add(tr, lf); return [tr, lf];
     }, pi >= 5 ? 0 : 150);
   });
 }
@@ -198,7 +200,7 @@ const bushMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 
 function plantBushes(list) {
   return chunked(list, 40, sub => { const im = new THREE.InstancedMesh(bushProto, bushMat, sub.length); im.castShadow = im.receiveShadow = true;
     sub.forEach((b, i) => { setInst(im, i, b.x, H(b.x, b.z) - 0.05, b.z, rand() * TAU, b.s); im.setColorAt(i, _c.setHex(b.tint ?? 0xffffff)); });
-    scene.add(im); return [im]; }, 100);
+    PROPS.bushes.push(im); scene.add(im); return [im]; }, 100);
 }
 {
   const list = [];
@@ -218,7 +220,7 @@ function plantBushes(list) {
     for (const sgn of [-1, 1]) { if (rand() < 0.4) continue; const x = p.x + rr(-1, 1), z = p.z + sgn * rr(4.2, 5.6); if (Math.abs(x) < 5) continue; setInst(rocks, k, x, H(x, z) + 0.05, z, rand() * TAU, rr(0.5, 1.4), rr(0.35, 0.8), rr(0.6, 1.2)); rocks.setColorAt(k++, _c.setHSL(0.09, 0.12, rr(0.45, 0.62))); }
   });
   for (let i = 0; i < 30 && k < 160; i++) { const a = i / 30 * TAU, x = POND.x + Math.cos(a) * (POND.r + rr(0.8, 1.8)), z = POND.z + Math.sin(a) * (POND.r + rr(0.8, 1.8)); setInst(rocks, k, x, H(x, z) + 0.05, z, rand() * TAU, rr(0.6, 1.3), rr(0.4, 0.8), rr(0.6, 1.1)); rocks.setColorAt(k++, _c.setHSL(0.09, 0.1, rr(0.48, 0.62))); }
-  rocks.count = k; scene.add(rocks);
+  rocks.count = k; scene.add(rocks); PROPS.rocks = rocks;
 }
 
 // ─── Magic sparkles (golden motes everywhere, like the book's pages) ────────

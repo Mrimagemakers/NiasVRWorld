@@ -26,7 +26,7 @@ renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
+renderer.toneMappingExposure = 1.1;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.xr.enabled = true;
 renderer.xr.setFramebufferScaleFactor(isHeadset ? 0.85 : 1);
@@ -49,12 +49,12 @@ controls.enablePan = false;
 controls.update();
 
 // ─── Sky dome (gradient + sun glow) ──────────────────────────────────────────
-const SUN_DIR = new THREE.Vector3(-0.45, 0.62, -0.64).normalize();
+const SUN_DIR = new THREE.Vector3(-0.5, 0.52, -0.69).normalize();   // a little lower: longer, softer late-afternoon shadows
 const skyMat = new THREE.ShaderMaterial({
   side: THREE.BackSide, depthWrite: false, fog: false,
   uniforms: {
-    top: { value: new THREE.Color(0x3E8FE0) }, mid: { value: new THREE.Color(0x9FD0F2) },
-    hor: { value: new THREE.Color(0xFFF1C4) }, sunDir: { value: SUN_DIR }, time: { value: 0 }
+    top: { value: new THREE.Color(0x2F80DA) }, mid: { value: new THREE.Color(0x92CBF0) },
+    hor: { value: new THREE.Color(0xFFEBC0) }, sunDir: { value: SUN_DIR }, time: { value: 0 }
   },
   vertexShader: `varying vec3 vDir; void main(){ vDir=normalize(position); vec4 p=projectionMatrix*modelViewMatrix*vec4(position,1.0); gl_Position=p.xyww; }`,
   fragmentShader: `uniform vec3 top,mid,hor,sunDir; uniform float time; varying vec3 vDir;
@@ -83,13 +83,13 @@ scene.add(sky);
   const g = new THREE.Mesh(new THREE.CircleGeometry(9.5, 32), new THREE.MeshBasicMaterial({ color: 0x5E8F3A }));
   g.rotation.x = -Math.PI / 2; g.position.y = -1; envScene.add(g);
   scene.environment = pm.fromScene(envScene, 0.02).texture;
-  scene.environmentIntensity = 0.55;
+  scene.environmentIntensity = 0.8;
 }
 
 // ─── Lights ──────────────────────────────────────────────────────────────────
-const hemi = new THREE.HemisphereLight(0xD6ECFF, 0x5B7A33, 0.85);
+const hemi = new THREE.HemisphereLight(0xD6ECFF, 0x5B7A33, 0.72);
 scene.add(hemi);
-const sun = new THREE.DirectionalLight(0xFFE9C2, 2.6);
+const sun = new THREE.DirectionalLight(0xFFE2B4, 2.9);
 sun.castShadow = true;
 sun.shadow.mapSize.set(Q.shadow, Q.shadow);
 const SC = sun.shadow.camera; SC.left = -34; SC.right = 34; SC.top = 34; SC.bottom = -34; SC.near = 1; SC.far = 160;
